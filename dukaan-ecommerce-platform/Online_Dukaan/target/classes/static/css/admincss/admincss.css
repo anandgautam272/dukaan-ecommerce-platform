@@ -1,0 +1,100 @@
+/* admincss.css */
+
+/* Body & Section */
+body {
+    background-color: #f8f9fa; /* light gray background to contrast navbar */
+    color: #212529; 
+    padding-top:90px;/* default text color */
+}
+
+/* Cards */
+.card-dashboard {
+    background-color: #ffffff; /* white card background */
+    border: 1px solid #dee2e6; /* subtle border */
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+}
+
+.card-dashboard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Card Icon */
+.card-icon {
+    font-size: 3rem;
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin-bottom: 1rem;
+    color: #fff;
+}
+
+/* Card Colors */
+.bg-add { background-color: #0d6efd; }      /* primary blue */
+.bg-category { background-color: #198754; } /* green */
+.bg-view { background-color: #ffc107; }     /* yellow */
+.bg-others { background-color: #6c757d; }   /* gray */
+.bg-users { background-color: #fd7e14; }    /* orange */
+.bg-admin { background-color: #dc3545; }    /* red */
+
+/* Card Title & Text */
+.card-title {
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: #212529; /* dark text */
+}
+
+.card-text {
+    font-size: 0.9rem;
+    color: #6c757d; /* muted text */
+}
+
+/* Buttons inside cards or modals */
+.btn-admin {
+    background-color: #0d6efd;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn-admin:hover {
+    background-color: #084298;
+    transform: translateY(-2px);
+}
+
+/* Modals */
+.modal-content {
+    border-radius: 12px;
+    border: 1px solid #dee2e6;
+    padding: 1rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .card-dashboard {
+        margin-bottom: 20px;
+    }
+}
+
+
+.admin-header {
+    background-color: #ffffff;   /* same as navbar */
+    color: #588991;              /* match navbar text color */
+    font-family: "Merienda One", cursive;
+    padding: 15px 0;             /* vertical spacing */
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1.4rem;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05); /* subtle shadow for depth */
+    margin-bottom: 30px;        /* spacing from cards */
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::Layout(~{::section})}">
+<head>
+    <meta charset="UTF-8">
+    <title>Apni Dukaan</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Page-specific login CSS -->
+    <link rel="stylesheet" href="/css/login.css">
+</head>
+<body>
+
+<section>
+
+<div class="container loginPageContainer login-page">
+    <div class="row w-75">
+        
+        <!-- Left Side Image -->
+        <div class="col-md-6 p-0">
+            <img src="img/Computer login-pana.svg" class="login-image" alt="Login">
+        </div>
+
+        <!-- Login Card -->
+        <div class="col-md-6">
+            <div class="card login-card">
+                
+                <div class="card-header">
+                    <i class="fa fa-user-circle"></i> Login
+                </div>
+
+                <div class="card-body">
+
+                    <div class="mb-3">
+                        <label><i class="fa fa-envelope login-icon"></i> Email</label>
+                        <input type="email" class="form-control" placeholder="Enter Email">
+                    </div>
+
+                    <div class="mb-3">
+                        <label><i class="fa fa-lock login-icon"></i> Password</label>
+                        <input type="password" class="form-control" placeholder="Enter Password">
+                    </div>
+
+                    <button class="btn login-btn w-100 mt-3">
+                        <i class="fa fa-sign-in-alt login-icon"></i> Login
+                    </button>
+
+                    <div class="text-center mt-3">
+                        <p class="mb-1">
+                            <a href="/forgot-password" class="login-link">
+                                <i class="fa-solid fa-unlock-keyhole"></i> Forgot Password?
+                            </a>
+                        </p>
+
+                        <p class="text-muted">
+                            <i class="fa-regular fa-circle-user"></i> Don't have an account?
+                            <a href="/register" class="login-link">Register now</a>
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::Layout(~{::section})}">
+<head>
+<meta charset="UTF-8">
+<title>ApniDukaan</title>
+
+</head>
+<body>
+<section>
+<!-- Search Bar Below Navbar -->
+<div class="container-fluid shadow-sm py-3" style="background:#f8f9fa; margin-top:75px;">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-sm-10">
+
+            <form class="d-flex" role="search">
+                <input 
+                    class="form-control form-control-lg me-2"
+                    type="search"
+                    placeholder="Search for products..."
+                    aria-label="Search"
+                    style="border: 2px solid #56878f; border-radius: 30px;">
+                
+                <button 
+                    class="btn btn-lg text-white"
+                    type="submit"
+                    style="background-color:#56878f; border-radius: 30px;">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid mt-3">
+    <div class="row">
+
+        <!-- LEFT SIDEBAR LIKE AMAZON -->
+        <div class="col-md-3 col-lg-2 bg-light p-3 shadow-sm" style="min-height:100vh;">
+            <h5 class="fw-bold mb-3">Categories</h5>
+
+            <ul class="list-group">
+
+                <a href="#" class="list-group-item list-group-item-action">Electronics</a>
+                <a href="#" class="list-group-item list-group-item-action">Mobiles</a>
+                <a href="#" class="list-group-item list-group-item-action">Home & Kitchen</a>
+                <a href="#" class="list-group-item list-group-item-action">Clothing</a>
+                <a href="#" class="list-group-item list-group-item-action">Beauty</a>
+                <a href="#" class="list-group-item list-group-item-action">Furniture</a>
+                <a href="#" class="list-group-item list-group-item-action">Groceries</a>
+                <a href="#" class="list-group-item list-group-item-action">Sports</a>
+
+            </ul>
+        </div>
+
+        <!-- RIGHT SIDE MAIN CONTENT -->
+       <div class="col-md-9 col-lg-10 p-4">
+
+    <h3 class="fw-bold mb-4">Top Deals For You</h3>
+
+    <div class="row g-4">
+
+        <!-- PRODUCT CARD TEMPLATE (copy/paste for more products) -->
+
+        <!-- PRODUCT 1 -->
+        <div class="col-md-4 col-lg-3">
+            <div class="card shadow-sm border-0 position-relative">
+
+                <span class="discount-badge">20% OFF</span>
+
+                <img src="img/category/levitating-music-headphones-display.png"
+                     class="card-img-top"
+                     height="180" style="object-fit:contain;">
+
+                <div class="card-body">
+                    <h6 class="card-title">Wireless Headphones</h6>
+                    <p class="text-success fw-bold mb-1">₹1,499</p>
+
+                    <button class="btn btn-primary w-100 viewDetailsBtn"
+                        data-title="Wireless Headphones"
+                        data-price="₹1,499"
+                        data-description="High-quality wireless headphones with deep bass and noise cancellation."
+                        data-images="img/category/levitating-music-headphones-display.png,img/category/elec.png,img/category/pngegg.png">
+                        View Details
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRODUCT 2 -->
+        <div class="col-md-4 col-lg-3">
+            <div class="card shadow-sm border-0 position-relative">
+
+                <span class="discount-badge">10% OFF</span>
+
+                <img src="img/category/i-Phone-16-Pro-Max-Apple-leaks-concept-transparent-PNG-image.png"
+                     class="card-img-top"
+                     height="180" style="object-fit:contain;">
+
+                <div class="card-body">
+                    <h6 class="card-title">Smartphone 5G</h6>
+                    <p class="text-success fw-bold mb-1">₹14,999</p>
+
+                    <button class="btn btn-primary w-100 viewDetailsBtn"
+                        data-title="Smartphone 5G"
+                        data-price="₹14,999"
+                        data-description="Next-generation 5G smartphone with ultra-fast performance."
+                        data-images="img/category/i-Phone-16-Pro-Max-Apple-leaks-concept-transparent-PNG-image.png,img/category/elec.png,img/category/c0131c08b74a862a87a011e19d160a93.png">
+                        View Details
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRODUCT 3 -->
+        <div class="col-md-4 col-lg-3">
+            <div class="card shadow-sm border-0 position-relative">
+
+                <span class="discount-badge">30% OFF</span>
+
+                <img src="img/category/c0131c08b74a862a87a011e19d160a93.png"
+                     class="card-img-top"
+                     height="180" style="object-fit:contain;">
+
+                <div class="card-body">
+                    <h6 class="card-title">Mixer Grinder</h6>
+                    <p class="text-success fw-bold mb-1">₹2,999</p>
+
+                    <button class="btn btn-primary w-100 viewDetailsBtn"
+                        data-title="Mixer Grinder"
+                        data-price="₹2,999"
+                        data-description="Powerful mixer grinder with stainless steel jars."
+                        data-images="img/category/c0131c08b74a862a87a011e19d160a93.png,img/category/pngegg.png,img/category/elec.png">
+                        View Details
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRODUCT 4 -->
+        <div class="col-md-4 col-lg-3">
+            <div class="card shadow-sm border-0 position-relative">
+
+                <span class="discount-badge">15% OFF</span>
+
+                <img src="img/category/pngegg.png"
+                     class="card-img-top"
+                     height="180" style="object-fit:contain;">
+
+                <div class="card-body">
+                    <h6 class="card-title">Sports Shoes</h6>
+                    <p class="text-success fw-bold mb-1">₹899</p>
+
+                    <button class="btn btn-primary w-100 viewDetailsBtn"
+                        data-title="Sports Shoes"
+                        data-price="₹899"
+                        data-description="Lightweight and super comfortable for running."
+                        data-images="img/category/pngegg.png,img/category/elec.png,img/category/levitating-music-headphones-display.png">
+                        View Details
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ======================= PRODUCT DETAILS MODAL ======================= -->
+
+<div class="modal fade" id="productModal" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content rounded-4 shadow-lg">
+
+            <!-- HEADER -->
+            <div class="modal-header border-0 px-4 pt-4">
+
+                <div>
+                    <h4 class="modal-title fw-bold" id="modalProductTitle"></h4>
+                    <small class="text-muted">
+                        <i class="fa-solid fa-check text-success"></i> In Stock • Fast Delivery Available
+                    </small>
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+
+                    <!-- Wishlist -->
+                    <button class="btn btn-outline-danger rounded-circle p-2"
+                            id="wishlist-btn" style="font-size:18px;">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                    <button type="button" class="btn-close ms-2" data-bs-dismiss="modal"></button>
+                </div>
+
+            </div>
+
+
+            <!-- BODY -->
+            <div class="modal-body px-4">
+
+                <div class="row">
+
+                    <!-- LEFT IMAGES COLUMN -->
+                    <div class="col-md-5">
+
+                        <img id="mainProductImage" src=""
+                             class="img-fluid border rounded shadow-sm mb-3 w-100"
+                             style="max-height:350px; object-fit:contain;">
+
+                        <div class="d-flex gap-2 overflow-auto pb-2" id="thumbnailContainer"></div>
+
+                    </div>
+
+                    <!-- RIGHT DETAILS COLUMN -->
+                    <div class="col-md-7">
+
+                        <!-- PRICE -->
+                        <h2 class="text-success fw-bold" id="modalProductPrice"></h2>
+
+                        <!-- RATING -->
+                        <div class="text-warning mb-2">
+                            ⭐⭐⭐⭐⭐ <span class="text-dark">(4.5/5 • 1,234 ratings)</span>
+                        </div>
+
+                        <!-- OFFER BOX -->
+                        <div class="p-3 rounded mb-3"
+                             style="background:#f6f8fa; border-left:4px solid #ff9900;">
+                            <strong><i class="fa-solid fa-tag"></i> Best Offer</strong>
+                            <p class="mb-0 small">Save extra on online payment.</p>
+                        </div>
+
+                        <!-- DESCRIPTION -->
+                        <p id="modalProductDescription" class="text-muted" style="line-height:1.6;"></p>
+
+                        <!-- HIGHLIGHTS LIST -->
+                        <ul class="small text-muted">
+                            <li>Free delivery on eligible orders</li>
+                            <li>Cash on Delivery available</li>
+                            <li>7-day replacement</li>
+                            <li>1-year warranty</li>
+                        </ul>
+
+                        <!-- BUTTONS -->
+                        <div class="d-flex gap-3 mt-4">
+
+                            <button class="btn px-4 py-2"
+                                    style="background:#ff9900; color:white; font-weight:600;">
+                                <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                            </button>
+
+                            <button class="btn px-4 py-2"
+                                    style="background:#ff3e00; color:white; font-weight:600;">
+                                <i class="fa-solid fa-bolt"></i> Buy Now
+                            </button>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+       
+       
+
+    </div>
+</div>
+
+
+
+</section>
+<script>
+   
+</script>
+</body>
+</html>

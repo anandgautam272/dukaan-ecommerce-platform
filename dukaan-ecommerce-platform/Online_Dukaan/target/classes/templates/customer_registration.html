@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::Layout(~{::section})}">
+<head>
+<meta charset="UTF-8">
+<title>Apni Dukaan</title>
+</head>
+<body>
+  
+<section class="register-page">   <!-- ✅ Added wrapper -->
+
+	<div class="container-fluid mt-5 pt-5">
+	    <div class="row justify-content-center">
+
+	        <!-- LEFT SVG IMAGE -->
+	        <div class="col-md-5 d-flex align-items-center justify-content-center p-4">
+	            <img src="/img/Queue-pana.svg" 
+	                 class="img-fluid" 
+	                 style="max-width: 90%; border-radius: 20px;">
+	        </div>
+
+	        <!-- RIGHT FORM -->
+	        <div class="col-md-5">
+
+	            <div class="card shadow-lg border-0 rounded-4">
+	                
+	                <!-- Header -->
+					<div class="card-header text-center py-3" style="background-color:#56878f;">
+					    <h5 class="text-white mb-0" style="letter-spacing:1px; font-weight:500;">
+					        <i class="fa-solid fa-user-plus"></i> Create Your Account
+					    </h5>
+					</div>
+
+	                <!-- Body -->
+	                <div class="card-body px-4 py-4">
+
+	                    <!-- Profile Image Upload -->
+	                    <div class="text-center mb-4">
+	                        <label for="profileImg">
+	                            <img src="https://cdn-icons-png.flaticon.com/512/456/456212.png" 
+	                                 id="previewImg" 
+	                                 width="110"
+	                                 class="rounded-circle shadow-sm border"
+	                                 style="cursor:pointer;">
+	                        </label>
+	                        <input type="file" id="profileImg" class="d-none" accept="image/*"
+	                            onchange="document.getElementById('previewImg').src = window.URL.createObjectURL(this.files[0])">
+	                        <p class="text-muted small mt-2">Upload Profile Image</p>
+	                    </div>
+
+	                    <form>
+	                        <div class="row g-3">
+
+	                            <div class="col-md-6">
+	                                <label class="form-label fw-bold"><i class="fa-solid fa-user"></i> Full Name</label>
+	                                <input type="text" class="form-control">
+	                            </div>
+
+	                            <div class="col-md-6">
+	                                <label class="form-label fw-bold"><i class="fa-solid fa-phone"></i> Mobile</label>
+	                                <input type="text" class="form-control">
+	                            </div>
+
+	                            <div class="col-md-6">
+	                                <label class="form-label fw-bold"><i class="fa-solid fa-envelope"></i> Email</label>
+	                                <input type="email" class="form-control">
+	                            </div>
+
+	                            <div class="col-md-6">
+	                                <label class="form-label fw-bold"><i class="fa-solid fa-map"></i> State</label>
+	                                <input type="text" class="form-control">
+	                            </div>
+
+	                            <div class="col-md-6">
+	                                <label class="form-label fw-bold"><i class="fa-solid fa-city"></i> City</label>
+	                                <input type="text" class="form-control">
+	                            </div>
+
+	                            <div class="col-md-6">
+	                                <label class="form-label fw-bold"><i class="fa-solid fa-location-dot"></i> Pin Code</label>
+	                                <input type="text" class="form-control">
+	                            </div>
+
+	                            <div class="col-12">
+	                                <label class="form-label fw-bold"><i class="fa-solid fa-location-arrow"></i> Address</label>
+	                                <textarea class="form-control" rows="2"></textarea>
+	                            </div>
+
+	                            <div class="col-md-6">
+	                                <label class="form-label fw-bold"><i class="fa-solid fa-lock"></i> Password</label>
+	                                <input type="password" class="form-control">
+	                            </div>
+
+	                            <div class="col-md-6">
+	                                <label class="form-label fw-bold"><i class="fa-solid fa-lock"></i> Confirm Password</label>
+	                                <input type="password" class="form-control">
+	                            </div>
+
+	                        </div>
+
+	                        <div class="text-center mt-4">
+							    <button class="btn btn-lg px-5 text-white" style="background-color:#56878f;">
+							        <i class="fa-solid fa-user-check"></i> Register
+							    </button>
+							</div>
+
+							<div class="text-center mt-3">
+							    <p class="text-muted">
+							        Already have an account?
+							        <a href="/login" style="color:#56878f; font-weight:600; text-decoration:none;">
+							            Login here
+							        </a>
+							    </p>
+							</div>
+
+	                    </form>
+
+	                </div>
+
+	            </div>
+
+	        </div>
+	    </div>
+	</div>
+
+</section>  <!-- ✅ Wrapper ends -->
+
+</body>
+</html>

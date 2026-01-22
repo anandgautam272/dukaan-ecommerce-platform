@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::Layout(~{::section})}">
+<head>
+<meta charset="ISO-8859-1">
+
+
+<title>ApniDukaan Control Hub</title>
+
+</head>
+<body>
+  <section>
+   <div class="container py-5">
+     <h2 class="text-center mb-5 admin-header">Admin Dashboard</h2>
+     
+       
+
+        <div class="row g-4 text-center">
+
+            <!-- Add Product -->
+            <div class="col-md-4 col-sm-6">
+                <div class="card card-dashboard p-4" data-bs-toggle="modal" data-bs-target="#addProductModal">
+                    <div class="card-icon bg-add mx-auto"><i class="fa-solid fa-plus-circle"></i></div>
+                    <h5 class="card-title">Add Product</h5>
+                    <p class="card-text text-muted">Create new products for your store.</p>
+                </div>
+            </div>
+
+            <!-- Category -->
+            <div class="col-md-4 col-sm-6">
+                <div class="card card-dashboard p-4" data-bs-toggle="modal" data-bs-target="#categoryModal">
+                    <div class="card-icon bg-category mx-auto"><i class="fa-solid fa-tags"></i></div>
+                    <h5 class="card-title">Category</h5>
+                    <p class="card-text text-muted">Manage product categories.</p>
+                </div>
+            </div>
+
+            <!-- View Product -->
+            <div class="col-md-4 col-sm-6">
+                <div class="card card-dashboard p-4" data-bs-toggle="modal" data-bs-target="#viewProductModal">
+                    <div class="card-icon bg-view mx-auto"><i class="fa-solid fa-eye"></i></div>
+                    <h5 class="card-title">View Products</h5>
+                    <p class="card-text text-muted">View and edit existing products.</p>
+                </div>
+            </div>
+
+            <!-- Others -->
+            <div class="col-md-4 col-sm-6">
+                <div class="card card-dashboard p-4" data-bs-toggle="modal" data-bs-target="#othersModal">
+                    <div class="card-icon bg-others mx-auto"><i class="fa-solid fa-gear"></i></div>
+                    <h5 class="card-title">Others</h5>
+                    <p class="card-text text-muted">Additional settings and options.</p>
+                </div>
+            </div>
+
+            <!-- Users -->
+            <div class="col-md-4 col-sm-6">
+                <div class="card card-dashboard p-4" data-bs-toggle="modal" data-bs-target="#usersModal">
+                    <div class="card-icon bg-users mx-auto"><i class="fa-solid fa-users"></i></div>
+                    <h5 class="card-title">Users</h5>
+                    <p class="card-text text-muted">Manage your customers.</p>
+                </div>
+            </div>
+
+            <!-- Admin User -->
+            <div class="col-md-4 col-sm-6">
+                <div class="card card-dashboard p-4" data-bs-toggle="modal" data-bs-target="#adminUserModal">
+                    <div class="card-icon bg-admin mx-auto"><i class="fa-solid fa-user-shield"></i></div>
+                    <h5 class="card-title">Admin Users</h5>
+                    <p class="card-text text-muted">Manage admin accounts.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+<!-- Modals -->
+<!-- ================== Add Product Modal ================== -->
+<div class="modal fade" id="addProductModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color:#588991; color:white;">
+                <h5 class="modal-title"><i class="fa-solid fa-plus-circle"></i> Add Product</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label"><i class="fa-solid fa-tag"></i> Product Name</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light"><i class="fa-solid fa-box"></i></span>
+                            <input type="text" class="form-control" placeholder="Enter product name">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label"><i class="fa-solid fa-dollar-sign"></i> Price</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light"><i class="fa-solid fa-money-bill-wave"></i></span>
+                            <input type="number" class="form-control" placeholder="Enter price">
+                        </div>
+                    </div>
+							<div class="mb-3">
+								<label class="form-label"> <i
+									class="fa-solid fa-warehouse"></i> Stock
+								</label>
+								<div class="input-group">
+									<span class="input-group-text bg-light"> <i
+										class="fa-solid fa-boxes-stacked"></i>
+									</span> <input type="number" class="form-control"
+										placeholder="Enter available stock" min="0">
+								</div>
+							</div>
+
+							<div class="mb-3">
+                        <label class="form-label"><i class="fa-solid fa-align-left"></i> Description</label>
+                        <textarea class="form-control" rows="3" placeholder="Enter product description"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label"><i class="fa-solid fa-list"></i> Category</label>
+                        <select class="form-select">
+                            <option selected>Choose category...</option>
+                            <option>Electronics</option>
+                            <option>Clothing</option>
+                            <option>Accessories</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label"><i class="fa-solid fa-image"></i> Upload Image</label>
+                        <input type="file" class="form-control">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-admin"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================== Category Modal ================== -->
+<div class="modal fade" id="categoryModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+
+            <!-- Header -->
+            <div class="modal-header" style="background-color:#588991; color:white;">
+                <h5 class="modal-title">
+                    <i class="fa-solid fa-tags"></i> Category Management
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body">
+                <div class="row">
+
+                    <!-- LEFT: Add Category -->
+                    <div class="col-md-5 border-end">
+                        <h6 class="fw-bold mb-3">
+                            <i class="fa-solid fa-plus-circle"></i> Add Category
+                        </h6>
+								<!-- SUCCESS MESSAGE -->
+								<div th:if="${session.successMsg}"
+									class="alert alert-success alert-dismissible fade show"
+									role="alert">
+									<i class="fa-solid fa-circle-check"></i> <span
+										th:text="${session.successMsg}"></span>
+									<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+								</div>
+
+								<!-- ERROR MESSAGE -->
+								<div th:if="${session.errorMsg}"
+									class="alert alert-danger alert-dismissible fade show"
+									role="alert">
+									<i class="fa-solid fa-circle-exclamation"></i> <span
+										th:text="${session.errorMsg}"></span>
+									<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+								</div>
+
+								<form th:action="@{/admin/saveCategory}" method="post"  id ="categoryForm" enctype="multipart/form-data">
+                                 <input type="hidden" id="categoryId" name="id">
+
+                          
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    <i class="fa-solid fa-list-check"></i> Category Name
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light">
+                                        <i class="fa-solid fa-list"></i>
+                                    </span>
+                                    <input type="text" id="categoryName" name="name" class="form-control"
+                                           placeholder="Enter category name" required>
+                                </div>
+                            </div>
+
+									<div class="mb-3">
+										<label class="form-label"> <i
+											class="fa-solid fa-image"></i> Category Image
+										</label> <input type="file" id="categoryImage"  name="file" class="form-control"
+											accept="image/*">
+									</div>
+
+									<div class="mb-3">
+										<label class="form-label"> <i
+											class="fa-solid fa-toggle-on"></i> Status
+										</label>
+
+										<div class="d-flex gap-4">
+											<div class="form-check">
+												<input class="form-check-input" type="radio"
+													name="status" id="statusActive" value="true"
+													checked> <label class="form-check-label"
+													for="statusActive"> <i
+													class="fa-solid fa-circle-check text-success"></i> Active
+												</label>
+											</div>
+
+											<div class="form-check">
+												<input class="form-check-input" type="radio"
+													name="status" id="statusInactive" value="false">
+												<label class="form-check-label" for="statusInactive">
+													<i class="fa-solid fa-circle-xmark text-danger"></i>
+													Inactive
+												</label>
+											</div>
+										</div>
+									</div>
+
+
+									<button type="submit" class="btn btn-admin w-100">
+                                <i class="fa-solid fa-plus-circle"></i> Add Category
+                            </button>
+                        </form>
+
+							</div>
+
+                    <!-- RIGHT: Category Table -->
+                    <div class="col-md-7">
+                        <h6 class="fw-bold mb-3">
+                            <i class="fa-solid fa-table"></i> Category List
+                        </h6>
+
+                        <div class="table-responsive">
+									<table class="table table-bordered table-hover align-middle">
+										<thead class="table-light text-center">
+											<tr>
+												<th style="width: 10%">Sr No</th>
+												<th style="width: 15%">Image</th>
+												<th>Category Name</th>
+												<th>Status</th>
+												<th style="width: 20%">Action</th>
+											</tr>
+										</thead>
+										<tbody id="categoryTableBody">
+											<!-- Dynamic rows -->
+										</tbody>
+									</table>
+
+								</div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ================== View Products Modal ================== -->
+<div class="modal fade" id="viewProductModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color:#588991; color:white;">
+                <h5 class="modal-title"><i class="fa-solid fa-eye"></i> View Products</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th><i class="fa-solid fa-hashtag"></i> ID</th>
+                            <th><i class="fa-solid fa-box"></i> Product</th>
+                            <th><i class="fa-solid fa-dollar-sign"></i> Price</th>
+                            <th><i class="fa-solid fa-list"></i> Category</th>
+                            <th><i class="fa-solid fa-gear"></i> Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Sample Product</td>
+                            <td>$50</td>
+                            <td>Electronics</td>
+                            <td>
+                                <button class="btn btn-admin btn-sm"><i class="fa-solid fa-pen-to-square"></i></button>
+                                <button class="btn btn-admin btn-sm" style="background-color:#dc3545;"><i class="fa-solid fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <!-- Repeat rows dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================== Others Modal ================== -->
+<div class="modal fade" id="othersModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-md modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color:#588991; color:white;">
+                <h5 class="modal-title"><i class="fa-solid fa-gear"></i> Others</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p><i class="fa-solid fa-info-circle"></i> Additional settings or configurations go here.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================== Users Modal ================== -->
+<div class="modal fade" id="usersModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color:#588991; color:white;">
+                <h5 class="modal-title"><i class="fa-solid fa-users"></i> Users</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th><i class="fa-solid fa-hashtag"></i> ID</th>
+                            <th><i class="fa-solid fa-user"></i> Name</th>
+                            <th><i class="fa-solid fa-envelope"></i> Email</th>
+                            <th><i class="fa-solid fa-gear"></i> Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>John Doe</td>
+                            <td>john@example.com</td>
+                            <td>
+                                <button class="btn btn-admin btn-sm"><i class="fa-solid fa-pen-to-square"></i></button>
+                                <button class="btn btn-admin btn-sm" style="background-color:#dc3545;"><i class="fa-solid fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================== Admin Users Modal ================== -->
+<div class="modal fade" id="adminUserModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color:#588991; color:white;">
+                <h5 class="modal-title"><i class="fa-solid fa-user-shield"></i> Admin Users</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th><i class="fa-solid fa-hashtag"></i> ID</th>
+                            <th><i class="fa-solid fa-user-tie"></i> Name</th>
+                            <th><i class="fa-solid fa-envelope"></i> Email</th>
+                            <th><i class="fa-solid fa-gear"></i> Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Admin One</td>
+                            <td>admin@example.com</td>
+                            <td>
+                                <button class="btn btn-admin btn-sm"><i class="fa-solid fa-pen-to-square"></i></button>
+                                <button class="btn btn-admin btn-sm" style="background-color:#dc3545;"><i class="fa-solid fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+      <!-- Category -->
+  </section>
+   
+
+
+  
+</body>
+</html>
